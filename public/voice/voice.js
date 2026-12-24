@@ -100,11 +100,11 @@ function setTheme(theme, persist = true) {
   if (theme === "dark") {
     sun.style.display = "block";
     moon.style.display = "none";
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", "#05080F");
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", "#0B090C");
   } else {
     sun.style.display = "none";
     moon.style.display = "block";
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", "#F8FAFC");
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", "#F2E8D5");
   }
   if (persist) localStorage.setItem(THEME_STORAGE_KEY, theme);
 }

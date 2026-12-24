@@ -1,17 +1,24 @@
 // Service Worker for VIIT Attendance Tracker
 // Caches static shell assets ONLY. Never caches /api/* requests.
 
-const CACHE_NAME = "att-tracker-shell-v5";
+const CACHE_NAME = "att-tracker-shell-v6";
 const STATIC_ASSETS = [
   "/",
   "/index.html",
   "/manifest.json",
-  "/icons/icon.svg"
+  "/icons/icon.svg",
+  "/voice",
+  "/voice/index.html",
+  "/voice/voice.css",
+  "/voice/voice.js",
+  "/voice/normalizeRollNumber.js"
 ];
 
 self.addEventListener("install", event => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(STATIC_ASSETS))
+    caches.open(CACHE_NAME).then(cache =>
+      Promise.allSettled(STATIC_ASSETS.map(url => cache.add(url)))
+    )
   );
   self.skipWaiting();
 });
@@ -43,6 +50,8 @@ self.addEventListener("fetch", event => {
   const isHtmlNav =
     event.request.mode === "navigate" ||
     url.pathname === "/" ||
+    url.pathname === "/voice" ||
+    url.pathname === "/voice/" ||
     url.pathname.endsWith(".html");
 
   if (isHtmlNav) {
@@ -60,7 +69,7 @@ self.addEventListener("fetch", event => {
     return;
   }
 
-  // Stale-while-revalidate for static assets (manifest, icons)
+  // Stale-while-revalidate for static assets (manifest, icons, CSS/JS)
   event.respondWith(
     caches.match(event.request).then(cached => {
       const fetchPromise = fetch(event.request).then(networkResponse => {
