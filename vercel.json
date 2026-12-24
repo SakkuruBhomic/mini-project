@@ -1,0 +1,29 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": ["bom1"],
+  "functions": {
+    "api/attendance.js": {
+      "maxDuration": 30
+    },
+    "api/stt.js": {
+      "maxDuration": 30
+    },
+    "api/tts.js": {
+      "maxDuration": 30
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/voice",
+      "destination": "/voice/index.html"
+    },
+    {
+      "source": "/voice/",
+      "destination": "/voice/index.html"
+    },
+    {
+      "source": "/((?!api/|voice(?:/|$)|manifest\\.json|sw\\.js|icons/|.*\\..*).*)",
+      "destination": "/index.html"
+    }
+  ]
+}
