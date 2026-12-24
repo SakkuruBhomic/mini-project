@@ -1,25 +1,41 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
   <defs>
-    <radialGradient id="bgGlow" cx="50%" cy="30%" r="70%">
-      <stop offset="0%" stop-color="#142338"/>
-      <stop offset="100%" stop-color="#080C14"/>
+    <radialGradient id="obsidianGlow" cx="50%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#241923"/>
+      <stop offset="55%" stop-color="#120E14"/>
+      <stop offset="100%" stop-color="#09070A"/>
     </radialGradient>
-    <linearGradient id="emeraldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#00F298"/>
-      <stop offset="100%" stop-color="#05DF72"/>
+    <linearGradient id="goldLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F0D48A"/>
+      <stop offset="50%" stop-color="#D4A853"/>
+      <stop offset="100%" stop-color="#9B7228"/>
     </linearGradient>
-    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="4" stdDeviation="12" flood-color="#00F298" flood-opacity="0.35"/>
+    <linearGradient id="stainedEmerald" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6EE7B7"/>
+      <stop offset="100%" stop-color="#2D8A5B"/>
+    </linearGradient>
+    <filter id="candleGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="10" flood-color="#D4A853" flood-opacity="0.32"/>
     </filter>
   </defs>
-  <rect width="512" height="512" rx="128" fill="url(#bgGlow)"/>
-  <rect width="510" height="510" x="1" y="1" rx="127" stroke="rgba(255,255,255,0.08)" stroke-width="2"/>
-  
-  <!-- Outer gauge ring -->
-  <circle cx="256" cy="256" r="160" stroke="#1A2638" stroke-width="24" stroke-linecap="round"/>
-  <circle cx="256" cy="256" r="160" stroke="url(#emeraldGrad)" stroke-width="24" stroke-linecap="round"
-          stroke-dasharray="1005" stroke-dashoffset="251" transform="rotate(-90 256 256)" filter="url(#glow)"/>
 
-  <!-- Center check and percentage emblem -->
-  <path d="M190 260 L235 305 L325 205" stroke="url(#emeraldGrad)" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+  <!-- Obsidian Stone Backdrop -->
+  <rect width="512" height="512" rx="112" fill="url(#obsidianGlow)"/>
+  <rect x="10" y="10" width="492" height="492" rx="102" stroke="url(#goldLeaf)" stroke-opacity="0.35" stroke-width="2.5"/>
+  <rect x="22" y="22" width="468" height="468" rx="92" stroke="#D4A853" stroke-opacity="0.14" stroke-width="1.5"/>
+
+  <!-- Gothic Pointed-Arch Shield -->
+  <path d="M256 64 L404 114 V246 C404 342 338 410 256 446 C174 410 108 342 108 246 V114 L256 64 Z"
+        fill="#161119" stroke="url(#goldLeaf)" stroke-width="6" filter="url(#candleGlow)"/>
+  <path d="M256 82 L386 126 V244 C386 329 327 390 256 424 C185 390 126 329 126 244 V126 L256 82 Z"
+        stroke="#D4A853" stroke-opacity="0.28" stroke-width="2"/>
+
+  <!-- Stained-Glass Attendance Ring -->
+  <circle cx="256" cy="242" r="88" stroke="#29202D" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="256" cy="242" r="88" stroke="url(#stainedEmerald)" stroke-width="16" stroke-linecap="round"
+          stroke-dasharray="553" stroke-dashoffset="138" transform="rotate(-90 256 242)"/>
+
+  <!-- Crown Diamond & Gothic Checkmark -->
+  <path d="M256 106 L267 120 L256 134 L245 120 Z" fill="url(#goldLeaf)"/>
+  <path d="M214 244 L244 274 L302 212" stroke="url(#goldLeaf)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" filter="url(#candleGlow)"/>
 </svg>

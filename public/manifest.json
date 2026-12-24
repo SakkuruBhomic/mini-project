@@ -1,11 +1,11 @@
 {
   "name": "Attendance Tracker — VIIT",
   "short_name": "Attendance",
-  "description": "Student attendance tracking, what-if class simulator, and detention threshold alerts for VIIT students.",
+  "description": "Student attendance chronicle, what-if class simulator, and detention threshold alerts for VIIT students.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#080C14",
-  "theme_color": "#080C14",
+  "background_color": "#0B090C",
+  "theme_color": "#0B090C",
   "icons": [
     {
       "src": "/icons/icon.svg",
